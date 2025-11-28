@@ -43,7 +43,7 @@ const CatalogPage = () => {
               color: "#000",
             }}
           >
-            Ирина Лигай
+            Tax Expert
           </h2>
           <p
             style={{
