@@ -347,3 +347,18 @@ export interface UpdateOptyPayDate {
   optyId: string;
   paymentDate: string;
 }
+
+export const OrdersFieldRules = {
+  Required: { required: true, message: 'Заполните поле!' },
+  PhoneNum: {
+    pattern: /^\+7\s?\(\d{3}\)\s?\d{3}-\d{2}-\d{2}$/,
+    message: 'Формат номера +7 (000) 000-00-00',
+  },
+  ClientName: { pattern: /^[A-Za-zА-Яа-яЁё]+$/, message: 'Только буквы!' },
+  PaymentAmount: {
+    type: 'number',
+    min: 0,
+    max: 500000,
+    message: 'Введите сумму от 0 до 300 000',
+  },
+} as const;

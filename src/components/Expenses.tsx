@@ -2,7 +2,7 @@ import { Col, Row, Spin, Table, Tag, Input } from "antd";
 import React, { useEffect, useRef, useState } from "react";
 import { AppDispatch, RootState } from "../store.ts";
 import { useDispatch, useSelector } from "react-redux";
-import { getExpenseData, getSheetData } from "../service/appServiceBackend.ts";
+import { getExpenseData} from "../service/appServiceBackend.ts";
 import { expenseMeta } from "./AllApplicationMeta.tsx";
 import { ExpenseFieldData, ExpenseType, FieldPlaceholder, ModalTitle, OpportunityType } from "../constants/appConstant.ts";
 import { AddFloatButton } from "./AddFloatButton.tsx";
@@ -24,7 +24,6 @@ export const Expenses: React.FC = () => {
       setLoading(true);
       try {
         await getExpenseData(dispatch);
-        !optyData && getSheetData(dispatch);
       } catch (error) {
         console.error("Ошибка загрузки данных:", error);
       } finally {
