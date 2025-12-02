@@ -3,12 +3,10 @@ import { ExpenseField, ExpenseFieldData } from "../constants/appConstant.ts"
 
 export const expenseMeta = [{
   title: ExpenseField.ExpenseLabel,
-  dataIndex: ExpenseFieldData.ApartNum,
-  key: ExpenseFieldData.ApartNum,
+  dataIndex: ExpenseFieldData.Type,
+  key: ExpenseFieldData.Type,
   render: (status: String, record: any) => {
     const date = new Date(record?.[ExpenseFieldData.ExpenseDate]);
-    const apartNum = record?.[ExpenseFieldData.ApartNum];
-
     return <>
       <Tag color={"#2db7f5"}>{record?.[ExpenseFieldData.Type]}</Tag>
       <Tag color="blue">
@@ -16,17 +14,16 @@ export const expenseMeta = [{
           .toString()
           .padStart(2, "0")}.${date.getFullYear().toString().slice(-2)}`}
       </Tag>
-      {apartNum && <Tag color={"red"}>{apartNum}</Tag>}
     </>
   },
   width: 260,
 }, {
     title: ExpenseField.AmountLabel,
-    dataIndex: ExpenseFieldData.Sum,
+    dataIndex: ExpenseFieldData.Amount,
     key: ExpenseField.Amount,
     width: 90,
       render: (status: string, record: any) => {
-      const rawSum = Number(record?.[ExpenseFieldData.Sum]) || 0
+      const rawSum = Number(record?.[ExpenseFieldData.Amount]) || 0
       const expenseSum = rawSum.toLocaleString("ru-RU")
 
       return (

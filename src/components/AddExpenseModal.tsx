@@ -1,13 +1,13 @@
-import { AutoComplete, Button, Form, InputNumber, Modal, Select, Spin } from "antd";
-import React, { useState } from "react"
-import { AppDispatch, RootState } from "../store.ts";
-import { useDispatch, useSelector } from "react-redux";
+import { Button, DatePicker, Form, InputNumber, Modal, Select, Spin } from "antd";
+import React from "react"
+import { AppDispatch } from "../store.ts";
+import { useDispatch } from "react-redux";
 import { addExpense, getExpenseData } from "../service/appServiceBackend.ts";
 import TextArea from "antd/es/input/TextArea";
-import { debounce } from 'lodash';
-import { BUTTON_TEXT, EXPENSE_TYPE, ExpenseType, PAYMENT_TYPE, Product } from "../constants/dictionaries.ts";
-import { AddExpense, ExpenseField, FieldPlaceholder, FieldRules, FieldStyle, ModalTitle, OpportunityFieldData, OpportunityType, OptionType } from "../constants/appConstant.ts";
-import { Selector, Toast } from "antd-mobile";
+import { BUTTON_TEXT, EXPENSE_TYPE } from "../constants/dictionaries.ts";
+import { AddExpense, ExpenseField, FieldFormat, FieldPlaceholder, FieldRules, FieldStyle, ModalTitle } from "../constants/appConstant.ts";
+import { Toast } from "antd-mobile";
+import dayjs from "dayjs";
 
 interface AddExpenseModalProps {
   setIsAddExpense: (isOpen: boolean) => void;
@@ -17,10 +17,7 @@ interface AddExpenseModalProps {
 export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({setIsAddExpense, isAddExpense}) => {
     const dispatch: AppDispatch = useDispatch();
     const [form] = Form.useForm();
-    const [options, setOptions] = useState<{ optyId: string; value: string; label: string; apartNum: string }[]>([]);
-    const optyData = useSelector((state: RootState) => state.opportunity.opportunity) as unknown as OpportunityType[]
     const [loading, setLoading] = React.useState<boolean>(false);
-    const [isHiddenItem, setHiddenItem] = React.useState<boolean>(true);
 
     const handleSubmit = (values: AddExpense) => {
       setLoading(true);
@@ -46,25 +43,6 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({setIsAddExpense
         });
     };
 
-    const handleSearch = debounce((value: string) => {
-      if (!optyData) return;
-
-      const filteredOptions: OptionType[] = optyData
-        .filter(item =>
-          item[OpportunityFieldData.FullName].toLowerCase().includes(value.toLowerCase()) ||
-          item[OpportunityFieldData.ApartNum].toLowerCase().includes(value.toLowerCase())
-        )
-        .slice(0, 7)
-        .map(item => ({
-          optyId: item[OpportunityFieldData.Id],
-          apartNum: item[OpportunityFieldData.ApartNum],
-          value: `${item[OpportunityFieldData.ApartNum]} - ${item[OpportunityFieldData.FullName]} - ${item[OpportunityFieldData.Stage]}`,
-          label: `${item[OpportunityFieldData.ApartNum]} - ${item[OpportunityFieldData.FullName]} - ${item[OpportunityFieldData.Stage]}`
-        }));
-
-      setOptions(filteredOptions);
-    }, 300);
-
     return (
       <>
         <Modal
@@ -80,12 +58,11 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({setIsAddExpense
           <Spin spinning={loading}>
             <Form
               form={form}
-              initialValues={{
-                phone: '+7',
-                product: Product.Rent170
-              }}
               layout="vertical"
               onFinish={handleSubmit}
+              initialValues={{
+                expenseDate: dayjs(dayjs().format(FieldFormat.Date), FieldFormat.Date),
+              }}
             >
               <Form.Item
                 label={ExpenseField.ExpenseTypeLabel}
@@ -96,51 +73,6 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({setIsAddExpense
                   options={EXPENSE_TYPE}
                   onSelect={(value: string) => {
                     form.setFieldsValue({[ExpenseField.ExpenseType]: value});
-                    ['Комм. Алатау', 'Расход', 'Пополнение', 'Снятие', 'Комм. Павленко'].includes(value)
-                      ? setHiddenItem(true)
-                      : setHiddenItem(false)
-                  }}
-                />
-              </Form.Item>
-              <Form.Item shouldUpdate={(prev, curr) => prev.expenseType !== curr.expenseType} hidden={isHiddenItem}>
-                {({ getFieldValue }) => {
-                  const expenseType = getFieldValue(ExpenseField.ExpenseType);
-                  switch (expenseType) {
-                    case ExpenseType.TenantUtilities:
-                      return (
-                        <Form.Item
-                          label={ExpenseField.OptyNameLabel}
-                          name={ExpenseField.OptyName}
-                          rules={[FieldRules.Required]}
-                        >
-                          <AutoComplete
-                            style={{ width: "100%" }}
-                            onSearch={handleSearch}
-                            placeholder={FieldPlaceholder.OptyName}
-                            options={options}
-                            onSelect={(value: string, option: any) => {
-                              form.setFieldsValue({
-                                optyId: option.optyId,
-                                apartNum: option.apartNum,
-                              });
-                            }}
-                          />
-                        </Form.Item>
-                      );
-                    default:
-                      return (<></>);
-                  }
-                }}
-              </Form.Item>
-              <Form.Item
-                label={ExpenseField.PaymnetTypeLabel}
-                name={ExpenseField.PaymentType}
-                rules={[FieldRules.Required]}
-              >
-                <Selector
-                  options={PAYMENT_TYPE}
-                  onChange={(arr) => {
-                    arr.length > 0 && form.setFieldsValue({[ExpenseField.PaymentType]: arr[0]});
                   }}
                 />
               </Form.Item>
@@ -162,6 +94,19 @@ export const AddExpenseModal: React.FC<AddExpenseModalProps> = ({setIsAddExpense
                   placeholder={FieldPlaceholder.Comment}
                   autoSize={{ minRows: 2, maxRows: 4 }}
                   style={FieldStyle.AreaStyle}
+                />
+              </Form.Item>
+              <Form.Item
+                label={ExpenseField.ApartNumLabel}
+                name={ExpenseField.ExpenseDate}
+                rules={[FieldRules.Required]}
+              >
+                <DatePicker
+                  style={FieldStyle.InputStyle}
+                  format={FieldFormat.Date}
+                  inputReadOnly={true}
+                  placeholder={FieldPlaceholder.Date}
+                  defaultValue={dayjs(dayjs().format(FieldFormat.Date), FieldFormat.Date)}
                 />
               </Form.Item>
               <Form.Item style={{ textAlign: "center" }}>

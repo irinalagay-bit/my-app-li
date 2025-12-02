@@ -78,125 +78,12 @@ export const FieldStyle = {
   },
 };
 
-// Договора
-export interface AddOpportunity {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  product: string;
-  apartNum: number;
-  optyDate: Date;
-  paymentDate: Date;
-  payPhone?: string;
-  comment: string;
-}
-
-export enum OpportunityFieldData {
-  Id = 'ID',
-  Contact = 'Contact',
-  ApartNum = 'Description',
-  Product = 'Product',
-  Stage = 'Stage',
-  Amount = 'Amount',
-  Created = 'Created',
-  OptyDate = 'OppoDate',
-  PaymentDate = 'PaymentDate',
-  ContactId = 'contact_id',
-  FirstName = 'First Name',
-  LastName = 'Last Name',
-  PhoneOld = 'Phone',
-  FullName = 'full_name',
-  Phone = 'phone',
-  PayPhone = 'PayPhone',
-  Comment = 'Comment',
-}
-
-export type OpportunityType = {
-  [OpportunityFieldData.Id]: string;
-  [OpportunityFieldData.Contact]: string;
-  [OpportunityFieldData.ApartNum]: string;
-  [OpportunityFieldData.Product]: string;
-  [OpportunityFieldData.Stage]: string;
-  [OpportunityFieldData.Amount]: string;
-  [OpportunityFieldData.Created]: string;
-  [OpportunityFieldData.OptyDate]: string;
-  [OpportunityFieldData.PaymentDate]: string;
-  [OpportunityFieldData.ContactId]: string;
-  [OpportunityFieldData.FirstName]: string;
-  [OpportunityFieldData.LastName]: string;
-  [OpportunityFieldData.PhoneOld]: string;
-  [OpportunityFieldData.FullName]: string;
-  [OpportunityFieldData.Phone]: string;
-};
-
-export enum OpportunityField {
-  LastNameLabel = 'Фамилия',
-  FisrtNameLabel = 'Имя',
-  PhoneLabel = 'Контактный телефон',
-  ApartNumLabel = 'Номер квартиры',
-  ProductLabel = 'Продукт',
-  OptyDateLabel = 'Дата договора',
-  PaymentDateLabel = 'Дата оплаты',
-  PayDateLabel = 'Дата платежа',
-  PaymentTypeLabel = 'Источник',
-  AmountLabel = 'Сумма',
-  FullNameLabel = 'ФИО',
-  OptyAmountLabel = 'Сумма договора',
-  OptyNameLabel = '№ / Статус / Дата / Сумма',
-  PayPhoneFlgLabel = 'Kaspi на другом номере',
-  PayPhoneLabel = 'Телефон для платежей',
-  CommentLabel = 'Информация о жильцах',
-
-  LastName = 'lastName',
-  FisrtName = 'firstName',
-  Phone = 'phone',
-  PayPhoneFlg = 'payPhoneFlg',
-  PayPhone = 'payPhone',
-  ApartNum = 'apartNum',
-  Product = 'product',
-  OptyDate = 'optyDate',
-  PaymentDate = 'paymentDate',
-  Comment = 'comment',
-}
-
-// Платежи
-export interface AddPayment {
-  optyId: string;
-  amount: number;
-  conId: string;
-  product: string;
-  paymentType: string;
-  paymentDate: Date;
-  comment?: string;
-  apartNum?: string;
-}
-
-export enum PaymentField {
-  ProductLabel = 'Продукт',
-  AmountLabel = 'Сумма',
-  OptyNameLabel = 'Договор',
-  PaymnetTypeLabel = 'Получатель',
-  PaymentDateLabel = 'Дата платежа',
-  CommentLabel = 'Комментарий',
-
-  Product = 'product',
-  Amount = 'amount',
-  OptyName = 'optyName',
-  PaymentType = 'paymentType',
-  OptyId = 'optyId',
-  ContactId = 'conId',
-  PaymentDate = 'paymentDate',
-  Comment = 'comment',
-  ApartNum = 'apartNum',
-}
-
 // Расходы
 export interface AddExpense {
-  optyId: string;
   expenseType: string;
   amount: number;
   comment: string;
-  paymentType: string;
+  expenseDate: string;
   apartNum: string;
 }
 
@@ -225,37 +112,25 @@ export enum ExpenseField {
   PaymentType = 'paymentType',
   Comment = 'comment',
   OptyId = 'optyId',
-  ContactId = 'conId',
+  ExpenseDate = 'expenseDate',
 }
 
 export enum ExpenseFieldData {
-  Id = 'ID',
-  Contact = 'Contact',
-  Company = 'Company',
-  Type = 'Type',
-  ExpenseDate = 'Date/Time',
-  CreatedBy = 'Author',
-  Sum = 'Sum',
-  Comment = 'Comment',
-  ApartNum = 'AppartNum',
-  PaymentType = 'PaymentType',
-  Invoice = 'Invoice',
-  Processed = 'Processed',
+  Id = 'expenseId',
+  Type = 'type',
+  ExpenseDate = 'expenseDate',
+  CreatedBy = 'createdBy',
+  Amount = 'amount',
+  Comment = 'comment',
 }
 
 export type ExpenseType = {
   [ExpenseFieldData.Id]: string;
-  [ExpenseFieldData.Contact]: string;
-  [ExpenseFieldData.Company]: string;
   [ExpenseFieldData.Type]: string;
   [ExpenseFieldData.ExpenseDate]: string;
   [ExpenseFieldData.CreatedBy]: string;
-  [ExpenseFieldData.Sum]: string;
+  [ExpenseFieldData.Amount]: string;
   [ExpenseFieldData.Comment]: string;
-  [ExpenseFieldData.ApartNum]: string;
-  [ExpenseFieldData.PaymentType]: string;
-  [ExpenseFieldData.Invoice]: string;
-  [ExpenseFieldData.Processed]: string;
 };
 
 export type FieldType = {

@@ -4,10 +4,9 @@ import { AppDispatch, RootState } from "../store.ts";
 import { useDispatch, useSelector } from "react-redux";
 import { getExpenseData} from "../service/appServiceBackend.ts";
 import { expenseMeta } from "./AllApplicationMeta.tsx";
-import { ExpenseFieldData, ExpenseType, FieldPlaceholder, ModalTitle, OpportunityType } from "../constants/appConstant.ts";
+import { ExpenseFieldData, ExpenseType, FieldPlaceholder, ModalTitle } from "../constants/appConstant.ts";
 import { AddFloatButton } from "./AddFloatButton.tsx";
 import { AddExpenseModal } from "./AddExpenseModal.tsx";
-import { MenuComp } from "./Menu.tsx";
 
 export const Expenses: React.FC = () => {
   const dispatch: AppDispatch = useDispatch();
@@ -15,7 +14,6 @@ export const Expenses: React.FC = () => {
   const [filteredData, setFilteredData] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const expenseData = useSelector((state: RootState) => state.expense.expense) as unknown as ExpenseType[];
-  const optyData = useSelector((state: RootState) => state.opportunity.opportunity) as unknown as OpportunityType[];
   const [isAddExpense, setIsAddExpense] = useState(false);
   const isCalledRef = useRef(false);
 
@@ -34,11 +32,10 @@ export const Expenses: React.FC = () => {
       fetchData();
       isCalledRef.current = true;
     }
-  }, [dispatch, optyData]);
+  }, [dispatch]);
   useEffect(() => {
     if (searchText) {
       const filtered = expenseData.filter((item: ExpenseType) =>
-        item[ExpenseFieldData.ApartNum]?.toString().toLowerCase().includes(searchText.toLowerCase()) ||
         item[ExpenseFieldData.Comment]?.toString().toLowerCase().includes(searchText.toLowerCase())
       );
       setFilteredData(filtered);
@@ -57,9 +54,6 @@ export const Expenses: React.FC = () => {
     <div style={{ padding: 5, display: 'flex', justifyContent: 'center'}}>
       <Spin spinning={loading}>
         <Row align="middle" gutter={15} style={{ marginBottom: 16 }}>
-          <Col flex="auto" style={{ maxWidth: "111px" }}>
-            <MenuComp/>
-          </Col>
           <Col>
             <strong>{ModalTitle.Expenses}</strong>
           </Col>
@@ -73,14 +67,14 @@ export const Expenses: React.FC = () => {
           </Col>
         </Row>
         <Table
-          rowKey="ID"
+          rowKey="expenseId"
           scroll={{ x: 395 }}
           columns={expenseMeta}
           dataSource={filteredData}
           expandable={{
             expandedRowRender: (record) => (
               <p style={{ margin: 0 }}>
-                <Tag color={"green"}>{record?.[ExpenseFieldData.PaymentType]}</Tag>
+                <Tag color={"green"}>{record?.[ExpenseFieldData.Id]}</Tag>
                 {record?.[ExpenseFieldData.Comment]}
               </p>
             ),
